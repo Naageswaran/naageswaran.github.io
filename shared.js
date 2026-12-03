@@ -117,17 +117,6 @@ const sharedAside = String.raw`
      </div>
     </div>
     <div class="side-card">
-     <h2>
-      Mathematical interlude
-     </h2>
-     <div class="side-content">
-      <p aria-live="polite" id="thought">
-       A knot is just a circle with a complicated résumé.
-      </p>
-      <button class="small-button" id="next-thought" type="button">
-       Another thought ↻
-      </button>
-     </div>
     </div>
     <div class="side-card">
      <h2>
