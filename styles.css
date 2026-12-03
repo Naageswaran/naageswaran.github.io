@@ -1,0 +1,211 @@
+/* Shared styles: edit colors at the top to change every page. */
+/* 1. COLORS: change these variables to recolor the entire website. */
+    :root { --bg:#f5f7fa; --surface:#fff; --ink:#172b40; --muted:#607184; --accent:#2b648e; --line:#dbe3eb; --soft:#eaf1f7; --header:#122c47; --shadow:0 8px 30px rgba(21,46,70,.055); }
+    [data-theme="dark"] { --bg:#0d1723; --surface:#172535; --ink:#e7eef5; --muted:#a8b9c8; --accent:#9cc8eb; --line:#33485b; --soft:#20374b; --header:#0a1827; --shadow:none; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.75 'DM Sans',sans-serif; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    button { font:inherit; }
+    .wrap { max-width:1160px; margin:auto; padding:0 24px; }
+    /* 2. HEADER */
+    .hero { background:var(--header); color:#f4f8fc; padding:53px 0 47px; }
+    .hero-grid { display:flex; justify-content:space-between; align-items:center; gap:32px; }
+    .eyebrow { color:#aac6df; font-size:11px; text-transform:uppercase; letter-spacing:.2em; font-weight:700; }
+    h1,h2,h3 { font-family:'Libre Baskerville',Georgia,serif; }
+    h1 { font-size:clamp(2.2rem,5vw,3.7rem); line-height:1.2; margin:12px 0; letter-spacing:-.035em; }
+    .hero p { margin:3px 0; color:#d1e0ec; }
+    .symbol-button { display:flex; flex-direction:column; align-items:center; justify-content:center; width:230px; min-height:145px; border:1px solid #4c6b87; border-radius:15px; color:#eaf4fd; background:rgba(255,255,255,.045); cursor:pointer; transition:background .2s,transform .2s; }
+    .symbol-button:hover { background:rgba(255,255,255,.11); transform:translateY(-2px); }
+    .symbol-button:focus-visible, .theme-toggle:focus-visible { outline:3px solid #9cc8eb; outline-offset:3px; }
+    .symbol { font-size:1.42rem; min-height:70px; display:grid; place-items:center; white-space:nowrap; }
+    .symbol-note { font-size:10px; color:#b4cce0; letter-spacing:.1em; text-transform:uppercase; }
+    /* 3. NAVIGATION */
+    .nav { position:sticky; top:0; z-index:5; background:var(--surface); border-bottom:1px solid var(--line); }
+    .nav-inner { display:flex; align-items:center; gap:21px; overflow-x:auto; white-space:nowrap; }
+    .nav a { padding:15px 0; color:var(--ink); font-size:13px; font-weight:600; }
+    .nav a:hover { color:var(--accent); }
+    .theme-toggle { margin-left:auto; padding:7px 11px; border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:7px; cursor:pointer; flex-shrink:0; }
+    /* 4. MAIN CONTENT */
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 275px; gap:27px; padding-top:34px; padding-bottom:60px; }
+    .panel { background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:29px 32px; margin-bottom:23px; scroll-margin-top:82px; }
+    .panel h2 { font-size:1.5rem; line-height:1.3; margin:0 0 20px; padding-bottom:15px; border-bottom:1px solid var(--line); }
+    .subsection + .subsection { margin-top:25px; padding-top:22px; border-top:1px solid var(--line); }
+    .subsection h3 { font-size:1rem; color:var(--accent); margin:0 0 12px; }
+    p { margin:8px 0 13px; }
+    .muted,.meta { color:var(--muted); }
+    /* 5. ACADEMIC LISTINGS: duplicate an .entry to add another item. */
+    .entry { padding:13px 0 15px 16px; border-left:2px solid var(--line); margin:0 0 9px; }
+    .entry:last-child { margin-bottom:0; }
+    .entry-title { font-weight:700; line-height:1.5; }
+    .meta { font-size:13px; margin-top:4px; }
+    .entry p { margin:5px 0 0; }
+    .links { display:flex; flex-wrap:wrap; gap:9px; margin-top:8px; }
+    .links a { font-size:12px; padding:2px 9px; border:1px solid var(--line); border-radius:5px; }
+    .pubs { counter-reset:paper; }
+    .pub { counter-increment:paper; display:grid; grid-template-columns:35px minmax(0,1fr); gap:9px; padding:16px 0; border-bottom:1px solid var(--line); }
+    .pub:last-child { border-bottom:0; }
+    .pub::before { content:counter(paper,decimal-leading-zero); color:var(--accent); font-weight:700; font-size:12px; padding-top:3px; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { background:var(--soft); color:var(--accent); padding:5px 11px; border-radius:30px; font-size:12px; font-weight:600; }
+    .button { display:inline-block; background:var(--accent); color:var(--surface); padding:10px 17px; border-radius:7px; font-weight:700; }
+    [data-theme="dark"] .button { color:#102235; }
+    .button:hover { text-decoration:none; opacity:.87; }
+    /* 6. NEWS SIDEBAR */
+    .sidebar { align-self:start; position:sticky; top:79px; }
+    .side-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:19px; }
+    .side-card h2 { font-size:1.03rem; background:var(--soft); margin:0; padding:17px 19px; }
+    .side-content { padding:4px 19px 15px; }
+    .news { padding:16px 0; border-bottom:1px solid var(--line); }
+    .news:last-child { border-bottom:0; }
+    .news time { display:block; color:var(--accent); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .news strong { display:block; line-height:1.45; margin-top:4px; }
+    .news p { font-size:13px; margin:5px 0 0; color:var(--muted); }
+    #thought { font-family:Georgia,serif; font-style:italic; }
+    .small-button { border:1px solid var(--line); border-radius:6px; padding:5px 9px; color:var(--ink); background:var(--soft); cursor:pointer; }
+    footer { padding:28px 0; background:var(--header); color:#b8cbdc; font-size:12px; text-align:center; }
+    @media(max-width:850px) { .layout { grid-template-columns:1fr; } .sidebar { position:static; } }
+    @media(max-width:570px) { .hero-grid { flex-direction:column; align-items:flex-start; } .symbol-button { width:100%; min-height:115px; } .panel { padding:23px 19px; } .nav-inner { gap:15px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
+/* Multi-page navigation */
+.nav a[aria-current="page"] { color:var(--accent); border-bottom:3px solid var(--accent); }
+.page-intro { color:var(--muted); margin-top:-6px; margin-bottom:22px; }
+.home-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
+.home-link { display:block; padding:18px; border:1px solid var(--line); border-radius:9px; background:var(--soft); color:var(--ink); font-weight:700; }
+.home-link:hover { text-decoration:none; border-color:var(--accent); color:var(--accent); }
+@media(max-width:540px) { .home-links {grid-template-columns:1fr;} }
+
+
+/* Semester abbreviations on the teaching page. */
+.semester-note { font-size: 0.85rem; color: var(--muted); }
+
+
+/* =========================================
+   EDUCATION
+   ========================================= */
+
+
+/* Individual education card */
+
+.education-card {
+    padding: 22px 24px;
+    margin: 16px 0;
+
+    border: 1px solid rgba(120, 145, 170, 0.25);
+    border-radius: 8px;
+
+    background: rgba(120, 145, 170, 0.035);
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+
+/* Subtle hover effect */
+
+.education-card:hover {
+    border-color: rgba(82, 125, 164, 0.6);
+    box-shadow: 0 4px 16px rgba(30, 60, 90, 0.06);
+}
+
+
+/* Degree label and dates */
+
+.education-top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+
+/* Degree label */
+
+.degree-label {
+    display: inline-block;
+
+    padding: 4px 12px;
+    border-radius: 4px;
+
+    background: #244563;
+    color: #ffffff;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+
+/* University name */
+
+.education-card h4 {
+    font-family: "Libre Baskerville", serif;
+    font-size: 1.15rem;
+    line-height: 1.5;
+
+    margin: 0 0 6px;
+}
+
+
+/* Thesis information */
+
+.thesis-details {
+    margin-top: 18px;
+    padding-left: 14px;
+
+    border-left: 2px solid #7895b0;
+}
+
+
+/* Thesis label */
+
+.thesis-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+
+    margin-bottom: 5px;
+}
+
+
+/* Thesis title */
+
+.thesis-title {
+    font-family: "Libre Baskerville", serif;
+    font-size: 0.95rem;
+    font-style: normal;
+    line-height: 1.8;
+
+    margin-bottom: 6px;
+}
+
+
+/* Mobile screens */
+
+@media (max-width: 600px) {
+
+    .education-card {
+        padding: 16px;
+    }
+
+    .education-card h4 {
+        font-size: 1rem;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .education-card {
+        transition: none;
+    }
+
+}
+
