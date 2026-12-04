@@ -84,9 +84,8 @@ const sharedAside = String.raw`
        </strong>
        <p>
         <a href="https://arxiv.org/abs/2610.08583">
-         Reduced even and odd Khovanov homology of positive and 0-adequate links
+         Reduced even and odd Khovanov homology of positive and 0-adequate links.
         </a>
-        .
        </p>
       </div>
       <div class="news">
@@ -109,9 +108,8 @@ const sharedAside = String.raw`
        </strong>
        <p>
         <a href="https://doi.org/10.1142/S0129167X26500485">
-         A vanishing theorem in Siefring’s intersection theory
+         A vanishing theorem in Siefring’s intersection theory.
         </a>
-        .
        </p>
       </div>
      </div>
