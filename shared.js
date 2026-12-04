@@ -49,6 +49,9 @@ const sharedNav = String.raw`
     <a href="teaching.html">
      Teaching &amp; Supervision
     </a>
+    <a href="organisation.html">
+     Academic organisation
+    </a>
     <a href="activities.html">
      Talks &amp; Conferences
     </a>
