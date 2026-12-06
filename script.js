@@ -7,7 +7,6 @@
       String.raw`\widehat{\operatorname{HF}}(K)`,
       String.raw`\mathcal{H}_{\mathfrak{sl}_n}(K)`,
       String.raw`\mathcal{H}_{\mathfrak{gl}_n}(K)`
-    
     ];
     let homologyIndex = 0;
     document.getElementById('homology-button').addEventListener('click', async () => {
