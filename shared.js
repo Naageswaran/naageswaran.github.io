@@ -23,7 +23,7 @@ const sharedHeader = String.raw`
     </div>
     <button aria-label="Change displayed homology theory" class="symbol-button" id="homology-button" type="button">
      <span class="symbol" id="homology-symbol">
-      \(\operatorname{Kh}^{i,j}(K)\)
+      \(\operatorname{Kh}(K)\)
      </span>
      <span class="symbol-note">
       Click to explore homology theories ↻
